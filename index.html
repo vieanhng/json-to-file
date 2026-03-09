@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-XXXXXXX');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON to Excel Converter</title>
+    <meta name="description" content="Convert JSON to Excel (.xlsx) easily. Flat, minimalist design.">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- XLSX Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="container">
+        <header>
+            <h1>JSON to Excel</h1>
+            <p>Paste your JSON below to convert it to Excel format.</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="panel input-section">
+                <div class="toolbar">
+                    <div class="toolbar-title">Input JSON</div>
+                    <div class="actions">
+                        <label for="file-upload" class="btn btn-secondary">
+                            Upload File
+                        </label>
+                        <input type="file" id="file-upload" accept=".json" style="display:none;">
+                    </div>
+                </div>
+                <div id="error-msg" class="error-msg"></div>
+                <textarea id="json-input" placeholder='[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "email": "john@example.com"
+  }
+]'></textarea>
+            </section>
+
+            <!-- Output Section -->
+            <section id="output-section" class="panel output-section">
+                <div class="toolbar">
+                    <div class="stats" id="data-stats">Previewing first 5 of 0 rows</div>
+                    <div class="actions">
+                        <button id="download-csv-btn" class="btn btn-secondary">
+                            Download CSV
+                        </button>
+                        <button id="download-btn" class="btn btn-primary">
+                            Download Excel
+                        </button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="preview-table">
+                        <thead id="table-head"></thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+                <div class="footer-action" id="show-more-container"
+                    style="text-align: center; margin-top: 16px; display: none;">
+                    <button id="show-more-btn" class="btn">Show All Rows</button>
+                </div>
+                <div class="footer-note" id="footer-note">
+                    * Showing a maximum of 5 rows for preview.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
